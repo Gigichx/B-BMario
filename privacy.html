@@ -7,32 +7,32 @@
   <meta name="description" content="Informativa sul trattamento dei dati personali e sull'uso della memoria del browser sul sito di Antiqua Domus, Bitritto.">
   <meta name="theme-color" content="#283024">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="assets/CSS/Style.css">
-  <style>
-    main{padding:7rem 0 4rem}
-    .doc{max-width:760px}
-    .doc h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:.6rem}
-    .doc h2{font-size:1.5rem;margin:2.2rem 0 .6rem}
-    .doc p,.doc li{max-width:70ch;margin-bottom:.8rem}
-    .doc ul{padding-left:1.2rem}
-    .doc .upd{color:var(--olive);font-size:.92rem}
-    mark{background:#f1e3a6;padding:0 .25rem;border-radius:2px}
-  </style>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/inter-tight.css">
+  <link rel="stylesheet" href="assets/vendor/tessel/1.0.0/tokens.css">
+  <link rel="stylesheet" href="assets/vendor/tessel/1.0.0/tessel.css">
+  <link rel="stylesheet" href="assets/CSS/antiqua-tessel.css">
 </head>
-<body>
+<body class="ts ts-app ts-surface ts-doc-page">
 <!-- BOZZA: i campi evidenziati in giallo (<mark>) vanno completati. Il testo va fatto controllare da un professionista prima della pubblicazione. -->
-<header class="solid">
-  <div class="wrap bar">
-    <a class="logo" href="index.html">Antiqua Domus</a>
-    <a class="logo" href="index.html" style="font-family:var(--sans);font-size:.95rem">← Torna al sito</a>
+<header class="ts-nav ts-appnav solid ts-doc-nav">
+  <div class="ts-a-nav-in">
+    <a class="logo ts-brand" href="index.html" aria-label="Antiqua Domus">
+      <svg class="ts-a-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="var(--ts-ink)"/><text x="32" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="40" text-anchor="middle" fill="var(--ts-bg2)">A</text></svg>
+      <span>Antiqua Domus</span>
+    </a>
+    <a class="ts-btn ts-btn-line ts-doc-back" href="index.html">← Torna al sito</a>
   </div>
 </header>
 
-<main>
-  <div class="wrap doc">
-    <h1>Privacy e cookie</h1>
-    <p class="upd">Ultimo aggiornamento: <mark>[data]</mark></p>
+<main id="main" class="ts-doc-main">
+  <div class="wrap ts-doc-wrap">
+    <div class="ts-copy ts-doc-head">
+      <h1>Privacy e cookie</h1>
+      <p class="upd">Ultimo aggiornamento: <mark>[data]</mark></p>
+    </div>
 
+    <article class="ts-panel ts-doc-panel">
     <h2>1. Chi tratta i tuoi dati</h2>
     <p>Il titolare del trattamento è <mark>[ragione sociale o nome e cognome del titolare]</mark>, con sede in <mark>[indirizzo completo]</mark>. Puoi scriverci a <a href="mailto:marioantico@gmail.com">marioantico@gmail.com</a> o su WhatsApp al +39 389 887 3499.</p>
 
@@ -60,10 +60,11 @@
 
     <h2>6. Modifiche</h2>
     <p>Se cambiamo il modo in cui trattiamo i dati, aggiorniamo questa pagina e la data in alto.</p>
+    </article>
   </div>
 </main>
 
-<footer>
+<footer class="ts-doc-footer">
   <div class="wrap">
     <div class="legal"><span>© <span id="yr">2026</span> Antiqua Domus.</span><a href="index.html">Torna al sito</a></div>
   </div>

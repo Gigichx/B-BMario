@@ -16,16 +16,19 @@
   <meta name="theme-color" content="#283024">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Collegamento al file CSS -->
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-latin-400-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/CSS/Style.css">
+  <!-- Tessel design system (tessel@1.0.0), Inter Tight locale e adattamento Antiqua Domus -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/inter-tight.css">
+  <link rel="stylesheet" href="assets/vendor/tessel/1.0.0/tokens.css">
+  <link rel="stylesheet" href="assets/vendor/tessel/1.0.0/tessel.css">
+  <link rel="stylesheet" href="assets/CSS/antiqua-tessel.css">
   <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
 
   <!-- Dati strutturati Schema.org per la Local SEO -->
   <script type="application/ld+json">
   {
    "@context":"https://schema.org",
-   "@type":"BedAndBreakfast",
+   "@type":"LodgingBusiness",
    "name":"Antiqua Domus",
    "description":"Due camere indipendenti con angolo cottura in una dimora con volte in tufo a Bitritto, vicino Bari.",
    "url":"https://antiquadomus.eu/",
@@ -48,16 +51,21 @@
   </script>
 </head>
 
-<body>
+<body class="ts ts-app ts-surface">
+
 
   <a class="skip" href="#main" data-i18n="skip">Salta al contenuto</a>
-  <header id="top">
-    <div class="wrap bar">
-      <a class="logo" href="#top">Antiqua Domus</a>
-      <div class="right">
-        <nav aria-label="Principale">
+
+  <header id="top" class="ts-nav ts-appnav">
+    <div class="ts-a-nav-in">
+      <a class="logo ts-brand" href="#top" aria-label="Antiqua Domus">
+        <svg class="ts-a-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="var(--ts-ink)"/><text x="32" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="40" text-anchor="middle" fill="var(--ts-bg2)">A</text></svg>
+        <span>Antiqua Domus</span>
+      </a>
+      <div class="right ts-navcta">
+        <nav aria-label="Principale" class="ts-a-navwrap">
           <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">☰</button>
-          <ul id="menu">
+          <ul id="menu" class="ts-navlinks">
             <li><a href="#identita" data-i18n="n_home">La casa</a></li>
             <li><a href="#camere" data-i18n="n_rooms">Camere</a></li>
             <li><a href="#servizi" data-i18n="n_serv">Servizi</a></li>
@@ -75,56 +83,79 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="h1">
-      <canvas class="hero-fx" aria-hidden="true"></canvas>
-      <div class="wrap">
+    <section class="hero ts-hero ts-a-hero" aria-labelledby="h1">
+      <div class="ts-copy ts-a-hero-copy">
+        <div class="ts-eyebrow"><b data-i18n="hero_kind">Affittacamere</b><i aria-hidden="true"></i>Bitritto · Puglia</div>
         <h1 id="h1" data-i18n="h1">Un soggiorno che ha il <i>ritmo della casa.</i></h1>
-        <p class="sub" data-i18n="sub">Due camere indipendenti con angolo cottura in una dimora di tufo e pietra viva a
+        <p class="sub ts-lead" data-i18n="sub">Due camere indipendenti con angolo cottura in una dimora di tufo e pietra viva a
           Bitritto, a pochi minuti da Bari.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#camere" data-i18n="c1">Scopri le Camere</a>
-          <a class="btn btn-ghost" href="#contatti" data-i18n="c2">Richiedi disponibilità</a>
+        <div class="cta ts-row">
+          <a class="btn btn-primary ts-btn ts-btn-dark" href="#camere"><span data-i18n="c1">Scopri le Camere</span><span class="ts-arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost ts-btn ts-btn-gold" href="#contatti"><span data-i18n="c2">Richiedi disponibilità</span><span class="ts-arr" aria-hidden="true">→</span></a>
+        </div>
+        <div class="ts-meta ts-a-hero-meta">
+          <span data-i18n="hm1">2 camere indipendenti</span><span class="ts-dot" aria-hidden="true"></span>
+          <span data-i18n="hm2">Colazione inclusa</span><span class="ts-dot" aria-hidden="true"></span>
+          <span data-i18n="hm3">Prenotazione diretta</span>
+        </div>
+      </div>
+      <div class="ts-a-hero-stage">
+        <div class="ts-panel ts-a-hero-card">
+          <div class="ts-panel-h"><span>Antiqua Domus</span><span>Bitritto · BA</span></div>
+          <div class="ts-a-photo-ph">
+            <svg class="ts-a-mark ts-a-mark-lg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="var(--ts-ink)"/><text x="32" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="40" text-anchor="middle" fill="var(--ts-bg2)">A</text></svg>
+            <p class="ts-a-photo-name">Antiqua Domus</p>
+            <span class="ts-a-soon" data-i18n="g_soon">Galleria in arrivo</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="identita" aria-labelledby="h-id">
-      <div class="wrap identity rv">
-        <div>
-          <h2 id="h-id" data-i18n="id_h">Una dimora di tufo e pietra viva</h2>
-          <p data-i18n="id_p1">Antiqua Domus nasce dal desiderio di dare nuova vita a una dimora ricca di fascino e tradizione, custodendone l'identità: le volte in tufo e la pietra viva raccontano la storia del territorio.</p>
-          <p data-i18n="id_p2">
-            Gli ambienti restano freschi d'estate e
-            accoglienti d'inverno. Mario e Miriana
-            sono a disposizione per condividere consigli
-            su Bitritto, Bari e la Puglia, prima
-            e durante il soggiorno.
-          </p>
-        </div>
-        <div class="facts">
-          <div><span data-i18n="f1l">Posizione</span><span data-i18n="f1v">Bitritto, 11 min da Bari Centrale</span></div>
-          <div><span data-i18n="f2l">Camere</span><span data-i18n="f2v">2 camere indipendenti</span></div>
-          <div><span data-i18n="f3l">Colazione</span><span data-i18n="f3v">Inclusa, self-service in camera</span></div>
-          <div><span data-i18n="f4l">Prenotazione</span><span data-i18n="f4v">Diretta, senza commissioni</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="rooms" id="camere" aria-labelledby="h-rooms">
+    <section id="identita" class="ts-a-section ts-a-identity" aria-labelledby="h-id">
       <div class="wrap">
-        <h2 id="h-rooms" data-i18n="r_h">Camere a Bitritto</h2>
-        <p data-i18n="r_p">Due camere indipendenti, ciascuna con angolo cottura e bagno privato. Scrivici le date: ti
-          rispondiamo con la disponibilità.</p>
-        <div class="grid">
-          <article class="card rv">
-            <div class="gallery" role="group" aria-label="Foto Camera Ulivo"><svg aria-hidden="true"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-                <rect x="3" y="5" width="18" height="14" rx="1" />
-                <circle cx="9" cy="10" r="1.5" />
-                <path d="m3 17 5-5 4 4 3-3 6 5" />
-              </svg><small data-i18n="g_soon">Galleria in arrivo</small></div>
+        <div class="identity rv">
+          <div class="ts-copy ts-a-identity-copy">
+            <div class="ts-eyebrow"><b>01</b><i aria-hidden="true"></i><span data-i18n="n_home">La casa</span></div>
+            <h2 id="h-id" data-i18n="id_h">Una dimora di tufo e <em>pietra viva</em></h2>
+            <p class="ts-lead" data-i18n="id_p1">Antiqua Domus nasce dal desiderio di dare nuova vita a una dimora ricca di fascino e tradizione, custodendone l'identità: le volte in tufo e la pietra viva raccontano la storia del territorio.</p>
+            <p data-i18n="id_p2">
+              Gli ambienti restano freschi d'estate e
+              accoglienti d'inverno. Mario e Miriana
+              sono a disposizione per condividere consigli
+              su Bitritto, Bari e la Puglia, prima
+              e durante il soggiorno.
+            </p>
+          </div>
+          <div class="ts-panel ts-a-facts-panel">
+            <div class="ts-panel-h"><span>Antiqua Domus</span><span>Bitritto · BA</span></div>
+            <div class="facts">
+              <div><span data-i18n="f1l">Posizione</span><span data-i18n="f1v">Bitritto, 11 min da Bari Centrale</span></div>
+              <div><span data-i18n="f2l">Camere</span><span data-i18n="f2v">2 camere indipendenti</span></div>
+              <div><span data-i18n="f3l">Colazione</span><span data-i18n="f3v">Inclusa, self-service in camera</span></div>
+              <div><span data-i18n="f4l">Prenotazione</span><span data-i18n="f4v">Diretta, senza commissioni</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rooms ts-a-section ts-a-rooms" id="camere" aria-labelledby="h-rooms">
+      <div class="wrap">
+        <div class="ts-copy ts-a-head">
+          <div class="ts-eyebrow"><b>02</b><i aria-hidden="true"></i><span data-i18n="n_rooms">Camere</span></div>
+          <h2 id="h-rooms" data-i18n="r_h">Camere a <em>Bitritto</em></h2>
+          <p class="ts-lead" data-i18n="r_p">Due camere indipendenti, ciascuna con angolo cottura e bagno privato. Scrivici le date: ti
+            rispondiamo con la disponibilità.</p>
+        </div>
+        <div class="grid ts-a-rooms-grid">
+          <article class="card rv ts-panel ts-a-room">
+            <div class="gallery ts-a-room-art">
+              <div class="ts-a-ph">
+                <svg class="ts-a-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="var(--ts-ink)"/><text x="32" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="40" text-anchor="middle" fill="var(--ts-bg2)">A</text></svg>
+                <small class="ts-a-soon" data-i18n="g_soon">Galleria in arrivo</small>
+              </div>
+            </div>
             <div class="card-body">
-              <img class="targa" src="assets/CSS/IMG/targa-ulivo.webp" width="480" height="325" alt="" loading="lazy">
               <h3>Camera Ulivo</h3>
               <p class="cap" data-i18n="r1_cap">35 mq · fino a 4 ospiti · letto matrimoniale e divano letto</p>
               <p class="room-price" data-i18n="r1_price"><span>1 ospite <b>60 €</b></span><span>2 ospiti <b>70 €</b></span><span>3 ospiti <b>80 €</b></span><span>4 ospiti <b>90 €</b></span><small>a notte, colazione inclusa</small></p>
@@ -137,19 +168,17 @@
                 <li>TV</li>
                 <li data-i18n="t_wash">Lavatrice</li>
               </ul>
-              <a class="btn btn-line" href="#contatti" data-room="Camera Ulivo" data-i18n="r_btn">Richiedi Info per
-                questa Camera</a>
+              <a class="btn btn-line ts-btn ts-btn-line" href="#contatti" data-room="Camera Ulivo"><span data-i18n="r_btn">Richiedi Info per questa Camera</span><span class="ts-arr" aria-hidden="true">→</span></a>
             </div>
           </article>
-          <article class="card rv">
-            <div class="gallery" role="group" aria-label="Foto Camera Mandorlo"><svg aria-hidden="true"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-                <rect x="3" y="5" width="18" height="14" rx="1" />
-                <circle cx="9" cy="10" r="1.5" />
-                <path d="m3 17 5-5 4 4 3-3 6 5" />
-              </svg><small data-i18n="g_soon">Galleria in arrivo</small></div>
+          <article class="card rv ts-panel ts-a-room">
+            <div class="gallery ts-a-room-art">
+              <div class="ts-a-ph">
+                <svg class="ts-a-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="var(--ts-ink)"/><text x="32" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="40" text-anchor="middle" fill="var(--ts-bg2)">A</text></svg>
+                <small class="ts-a-soon" data-i18n="g_soon">Galleria in arrivo</small>
+              </div>
+            </div>
             <div class="card-body">
-              <img class="targa" src="assets/CSS/IMG/targa-mandorlo.webp" width="480" height="325" alt="" loading="lazy">
               <h3>Camera Mandorlo</h3>
               <p class="cap" data-i18n="r2_cap">20 mq · 2 ospiti · letto alla francese</p>
               <p class="room-price" data-i18n="r2_price"><span>1 ospite <b>50 €</b></span><span>2 ospiti <b>55 €</b></span><small>a notte, colazione inclusa</small></p>
@@ -161,32 +190,34 @@
                 <li data-i18n="t_fridge">Frigo</li>
                 <li>TV</li>
               </ul>
-              <a class="btn btn-line" href="#contatti" data-room="Camera Mandorlo" data-i18n="r_btn">Richiedi Info per
-                questa Camera</a>
+              <a class="btn btn-line ts-btn ts-btn-line" href="#contatti" data-room="Camera Mandorlo"><span data-i18n="r_btn">Richiedi Info per questa Camera</span><span class="ts-arr" aria-hidden="true">→</span></a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="services" id="servizi" aria-labelledby="h-svc">
+    <section class="services ts-a-section ts-a-services" id="servizi" aria-labelledby="h-svc">
       <div class="wrap">
-        <h2 id="h-svc" data-i18n="s_h">Cosa trovi durante il soggiorno</h2>
-        <p class="lead" data-i18n="s_lead">Poche cose, fatte con attenzione.</p>
+        <div class="ts-copy ts-a-head">
+          <div class="ts-eyebrow"><b>03</b><i aria-hidden="true"></i><span data-i18n="n_serv">Servizi</span></div>
+          <h2 id="h-svc" data-i18n="s_h">Cosa trovi durante <em>il soggiorno</em></h2>
+          <p class="lead ts-lead" data-i18n="s_lead">Poche cose, fatte con attenzione.</p>
+        </div>
         <div class="svc">
-          <article class="rv">
+          <article class="rv ts-panel ts-a-svc">
             <h3 data-i18n="s1h">Arrivo e accesso alla struttura</h3>
             <p data-i18n="s1p">Check-in dalle 15:00 e check-out entro le 10:00. Le istruzioni per l'accesso vengono comunicate prima dell'arrivo. Eventuali orari differenti possono essere concordati secondo disponibilità.</p>
           </article>
-          <article class="rv">
+          <article class="rv ts-panel ts-a-svc">
             <h3 data-i18n="s2h">Colazione in camera</h3>
             <p data-i18n="s2p">La colazione è inclusa nel prezzo e può essere preparata autonomamente in camera. A disposizione macchina del caffè, yogurt, latte, cereali e merendine.</p>
           </article>
-          <article class="rv">
+          <article class="rv ts-panel ts-a-svc">
             <h3 data-i18n="s3h">Come a casa tua</h3>
             <p data-i18n="s3p">Angolo cottura, bagno privato, aria condizionata, Wi-Fi e TV in ogni camera. In Ulivo anche la lavatrice.</p>
           </article>
-          <article class="rv">
+          <article class="rv ts-panel ts-a-svc">
             <h3 data-i18n="s4h">Garage e regole della casa</h3>
             <p data-i18n="s4p">Garage privato a circa 270 metri dalla struttura, raggiungibile in 4 minuti a piedi, su richiesta e secondo disponibilità. Animali non ammessi. Vietato fumare. Trasferimenti da aeroporto o stazione da concordare telefonicamente, secondo disponibilità.</p>
           </article>
@@ -194,33 +225,39 @@
       </div>
     </section>
 
-    <section id="dintorni" aria-labelledby="h-near">
+    <section id="dintorni" class="ts-a-section ts-a-near" aria-labelledby="h-near">
       <div class="wrap">
-        <h2 id="h-near" data-i18n="n_h">Soggiorno vicino Bari, nel cuore della Puglia</h2>
-        <p data-i18n="n_p">Bitritto è un borgo tranquillo con centro storico e campagna di ulivi, ben collegato a Bari e
-          alla costa. Tempi indicativi in auto.</p>
-        <p data-i18n="transport_p">Per chi viaggia senza auto, la fermata dell'autobus si trova a circa 10 metri dalla struttura e la stazione ferroviaria a circa 550 metri. Sono disponibili collegamenti con Bari secondo gli orari dei rispettivi servizi.</p>
-        <div class="dist">
-          <ul>
-            <li><span data-i18n="d1">Aeroporto di Bari-Palese</span><b>20 min</b></li>
-            <li><span data-i18n="d2">Stazione di Bari Centrale</span><b>11 min</b></li>
-            <li><span data-i18n="d3">Bari Vecchia e lungomare</span><b>13 min</b></li>
-            <li><span data-i18n="d4">Mare</span><b>15 min</b></li>
-            <li><span>Polignano a Mare</span><b>30 min</b></li>
-            <li><span>Monopoli</span><b>35 min</b></li>
-            <li><span>Alberobello</span><b>50 min</b></li>
-          </ul>
-          <div class="map">
+        <div class="ts-copy ts-a-head">
+          <div class="ts-eyebrow"><b>04</b><i aria-hidden="true"></i><span data-i18n="n_near">Dintorni</span></div>
+          <h2 id="h-near" data-i18n="n_h">Soggiorno vicino Bari, <em>nel cuore della Puglia</em></h2>
+          <p class="ts-lead" data-i18n="n_p">Bitritto è un borgo tranquillo con centro storico e campagna di ulivi, ben collegato a Bari e
+            alla costa. Tempi indicativi in auto.</p>
+          <p class="ts-a-transport" data-i18n="transport_p">Per chi viaggia senza auto, la fermata dell'autobus si trova a circa 10 metri dalla struttura e la stazione ferroviaria a circa 550 metri. Sono disponibili collegamenti con Bari secondo gli orari dei rispettivi servizi.</p>
+        </div>
+        <div class="dist rv">
+          <div class="ts-panel ts-a-dist-panel">
+            <div class="ts-panel-h"><span>Bitritto · Bari</span><span>Puglia</span></div>
+            <ul>
+              <li><span data-i18n="d1">Aeroporto di Bari-Palese</span><b>20 min</b></li>
+              <li><span data-i18n="d2">Stazione di Bari Centrale</span><b>11 min</b></li>
+              <li><span data-i18n="d3">Bari Vecchia e lungomare</span><b>13 min</b></li>
+              <li><span data-i18n="d4">Mare</span><b>15 min</b></li>
+              <li><span>Polignano a Mare</span><b>30 min</b></li>
+              <li><span>Monopoli</span><b>35 min</b></li>
+              <li><span>Alberobello</span><b>50 min</b></li>
+            </ul>
+          </div>
+          <div class="map ts-panel">
             <iframe title="Mappa / Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
               src="https://www.google.com/maps?q=Piazza+Umberto+55,+70020+Bitritto+BA&z=16&output=embed"></iframe>
             <a href="https://www.google.com/maps/search/?api=1&query=Piazza+Umberto+55,+70020+Bitritto+BA" target="_blank"
-              rel="noopener noreferrer" data-i18n="map_l">Apri l'itinerario in Google Maps</a>
+              rel="noopener noreferrer"><span data-i18n="map_l">Apri l'itinerario in Google Maps</span><span class="ts-arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
 
-        <div class="guide">
+        <div class="guide ts-a-guide-block rv">
           <h2 data-i18n="g_h">Miniguida locale</h2>
-          <p data-i18n="g_p" style="margin-bottom:1.5rem">Tre modi di passare la giornata, con i posti che consigliamo ai nostri ospiti.</p>
+          <p data-i18n="g_p">Tre modi di passare la giornata, con i posti che consigliamo ai nostri ospiti.</p>
           <details>
             <summary data-i18n="gu1s">Bitritto: mangiare e passeggiare</summary>
             <div class="inner">
@@ -270,104 +307,118 @@
       </div>
     </section> -->
 
-    <section id="contatti" aria-labelledby="h-contact">
-      <div class="wrap">
-        <h2 id="h-contact" data-i18n="ct_h">Prenota direttamente, senza commissioni</h2>
-        <p data-i18n="ct_p">Inviaci le date: rispondiamo di solito entro poche ore.</p>
-        <div class="incentive">
-          <div>
-            <h3 data-i18n="inc_h">Il vantaggio di scriverci direttamente</h3>
-            <p data-i18n="inc_p">Prenotando direttamente puoi approfittare di una tariffa dedicata, con prezzi fissi durante tutto l'anno e la possibilità di concordare un orario di arrivo differente, secondo disponibilità.</p>
+    <div class="ts-band ts-a-night">
+      <section id="contatti" class="ts-a-contact" aria-labelledby="h-contact">
+        <div class="wrap">
+          <div class="ts-copy ts-a-contact-head">
+            <div class="ts-eyebrow"><b>05</b><i aria-hidden="true"></i><span data-i18n="n_book">Prenota</span></div>
+            <h2 id="h-contact" data-i18n="ct_h">Prenota direttamente, <em>senza commissioni</em></h2>
+            <p class="ts-lead" data-i18n="ct_p">Inviaci le date: rispondiamo di solito entro poche ore.</p>
           </div>
-          <a class="btn btn-primary" id="wa2" href="https://wa.me/393898873499" target="_blank"
-            rel="noopener noreferrer" data-i18n="inc_btn">Scrivici su WhatsApp</a>
-        </div>
-        <div class="contact-grid">
-          <form id="form" novalidate>
-            <input type="hidden" name="access_key" value="53637c23-1755-4eef-bdb6-592fb405b873">
-            <input type="hidden" name="subject" value="Nuova richiesta dal sito Antiqua Domus">
-            <input type="hidden" name="from_name" value="Sito Antiqua Domus">
-            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="row">
-              <label><span data-i18n="l_name">Nome</span><input name="nome" autocomplete="name" required></label>
-              <label><span data-i18n="l_email">Email</span><input name="email" type="email" autocomplete="email"
-                  required></label>
+          <div class="incentive ts-a-incentive rv">
+            <div>
+              <h3 data-i18n="inc_h">Il vantaggio di scriverci direttamente</h3>
+              <p data-i18n="inc_p">Prenotando direttamente puoi approfittare di una tariffa dedicata, con prezzi fissi durante tutto l'anno e la possibilità di concordare un orario di arrivo differente, secondo disponibilità.</p>
             </div>
-            <div class="row">
-              <label><span data-i18n="l_tel">Telefono</span><input name="telefono" type="tel"
-                  autocomplete="tel"></label>
-              <label><span data-i18n="l_guests">Numero ospiti</span><select name="ospiti">
-                  <option>1</option>
-                  <option selected>2</option>
-                  <option>3</option>
-                  <option>4</option>
+            <a class="btn btn-primary ts-btn ts-a-wa-btn" id="wa2" href="https://wa.me/393898873499" target="_blank"
+              rel="noopener noreferrer"><span data-i18n="inc_btn">Scrivici su WhatsApp</span></a>
+          </div>
+          <div class="contact-grid ts-a-contact-grid rv">
+            <form id="form" class="ts-panel ts-a-form-panel ts-a-form" novalidate>
+              <input type="hidden" name="access_key" value="53637c23-1755-4eef-bdb6-592fb405b873">
+              <input type="hidden" name="subject" value="Nuova richiesta dal sito Antiqua Domus">
+              <input type="hidden" name="from_name" value="Sito Antiqua Domus">
+              <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="row">
+                <label><span data-i18n="l_name">Nome</span><input name="nome" autocomplete="name" required></label>
+                <label><span data-i18n="l_email">Email</span><input name="email" type="email" autocomplete="email"
+                    required></label>
+              </div>
+              <div class="row">
+                <label><span data-i18n="l_tel">Telefono</span><input name="telefono" type="tel"
+                    autocomplete="tel"></label>
+                <label><span data-i18n="l_guests">Numero ospiti</span><select name="ospiti">
+                    <option>1</option>
+                    <option selected>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                  </select></label>
+              </div>
+              <div class="row">
+                <label><span data-i18n="l_in">Arrivo</span><input name="arrivo" type="date" required></label>
+                <label><span data-i18n="l_out">Partenza</span><input name="partenza" type="date" required></label>
+              </div>
+              <label><span data-i18n="l_room">Camera</span><select name="camera" id="camera">
+                  <option value="" data-i18n="o_none">Nessuna preferenza</option>
+                  <option>Camera Ulivo</option>
+                  <option>Camera Mandorlo</option>
                 </select></label>
-            </div>
-            <div class="row">
-              <label><span data-i18n="l_in">Arrivo</span><input name="arrivo" type="date" required></label>
-              <label><span data-i18n="l_out">Partenza</span><input name="partenza" type="date" required></label>
-            </div>
-            <label><span data-i18n="l_room">Camera</span><select name="camera" id="camera">
-                <option value="" data-i18n="o_none">Nessuna preferenza</option>
-                <option>Camera Ulivo</option>
-                <option>Camera Mandorlo</option>
-              </select></label>
-            <label><span data-i18n="l_msg">Messaggio</span><textarea name="messaggio"></textarea></label>
-            <button class="btn btn-primary" type="submit" id="send" data-i18n="send">Invia la richiesta</button>
-            <p class="status" id="status" role="status" aria-live="polite"></p>
-            <p class="note" data-i18n="note">Usiamo i tuoi dati solo per risponderti. Questo modulo invia una richiesta: la prenotazione è confermata solo dopo il nostro accordo. Non scrivere nel messaggio i dati di documenti di identità. Leggi l’<a href="privacy.html">informativa privacy</a>.</p>
-          </form>
-          <aside class="hub" aria-labelledby="h-hub">
-            <h3 id="h-hub" data-i18n="hub_h">Richiedi un preventivo</h3>
-            <p data-i18n="hub_p">Comunicaci le date del tuo soggiorno. Ti risponderemo con la disponibilità e una tariffa dedicata.</p>
-            <a class="btn btn-line" href="https://wa.me/393898873499" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          </aside>
+              <label><span data-i18n="l_msg">Messaggio</span><textarea name="messaggio"></textarea></label>
+              <button class="btn btn-primary ts-btn ts-btn-gold" type="submit" id="send"><span data-i18n="send">Invia la richiesta</span><span class="ts-arr" aria-hidden="true">→</span></button>
+              <p class="status" id="status" role="status" aria-live="polite"></p>
+              <p class="note" data-i18n="note">Usiamo i tuoi dati solo per risponderti. Questo modulo invia una richiesta: la prenotazione è confermata solo dopo il nostro accordo. Non scrivere nel messaggio i dati di documenti di identità. Leggi l’<a href="privacy.html">informativa privacy</a>.</p>
+            </form>
+            <aside class="hub ts-panel ts-a-hub" aria-labelledby="h-hub">
+              <h3 id="h-hub" data-i18n="hub_h">Richiedi un preventivo</h3>
+              <p data-i18n="hub_p">Comunicaci le date del tuo soggiorno. Ti risponderemo con la disponibilità e una tariffa dedicata.</p>
+              <a class="btn btn-line ts-btn ts-a-wa-btn" href="https://wa.me/393898873499" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </aside>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer>
-    <div class="wrap">
-      <div class="fgrid">
-        <div>
-          <h3>Antiqua Domus</h3>
-          <p data-i18n="ft_p">Camere in una dimora a Bitritto, vicino Bari.</p>
+      <footer>
+        <div class="wrap">
+          <div class="fgrid">
+            <div class="ts-a-foot-brand">
+              <h3>
+                <svg class="ts-a-mark ts-a-foot-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="var(--ts-ink)"/><text x="32" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="40" text-anchor="middle" fill="var(--ts-bg2)">A</text></svg>
+                <span>Antiqua Domus</span>
+              </h3>
+              <p data-i18n="ft_p">Camere in una dimora a Bitritto, vicino Bari.</p>
+            </div>
+            <div class="ts-a-foot-contact">
+              <h3 data-i18n="ft_c">Contatti</h3>
+              <a href="tel:+393898873499">+39 389 887 3499</a>
+              <a href="mailto:marioantico@gmail.com">marioantico@gmail.com</a>
+              <span>Piazza Umberto, 55, 70020 Bitritto (BA)</span>
+            </div>
+            <!--
+            <div>
+              <h3 data-i18n="ft_s">Seguici</h3>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><br>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            </div>
+            -->
+          </div>
+          <div class="legal"><span>© <span id="yr">2026</span> Antiqua Domus. <span data-i18n="ft_copy">Tutti i
+                diritti riservati.</span></span><a href="#top" data-i18n="ft_top">Torna su</a><a href="privacy.html" data-i18n="ft_priv">Privacy e cookie</a></div>
         </div>
-        <div>
-          <h3 data-i18n="ft_c">Contatti</h3>
-          <a href="tel:+393898873499">+39 389 887 3499</a><br>
-          <a href="mailto:marioantico@gmail.com">marioantico@gmail.com</a><br>
-          <span>Piazza Umberto, 55, 70020 Bitritto (BA)</span>
-        </div>
-        <!--
-        <div>
-          <h3 data-i18n="ft_s">Seguici</h3>
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><br>
-          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
-        </div>
-        -->
-      </div>
-      <div class="legal"><span>© <span id="yr">2026</span> Antiqua Domus. <span data-i18n="ft_copy">Tutti i
-            diritti riservati.</span></span><a href="#top" data-i18n="ft_top">Torna su</a><a href="privacy.html" data-i18n="ft_priv">Privacy e cookie</a></div>
+      </footer>
     </div>
-  </footer>
+  </main>
 
   <a class="wa" id="wa" href="https://wa.me/393898873499" target="_blank" rel="noopener noreferrer"
     aria-label="Scrivici su WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z" />
-    </svg>
+    <span class="ts-a-wa-ico" aria-hidden="true"></span>
     <span>WhatsApp</span>
   </a>
 
+  <nav class="ts-rail ts-a-rail is-idle" aria-label="Indice della pagina" inert>
+    <a href="#identita"><span class="ts-a-rail-num" aria-hidden="true">01</span><span class="ts-a-rail-name" data-i18n="n_home">La casa</span></a>
+    <a href="#camere"><span class="ts-a-rail-num" aria-hidden="true">02</span><span class="ts-a-rail-name" data-i18n="n_rooms">Camere</span></a>
+    <a href="#servizi"><span class="ts-a-rail-num" aria-hidden="true">03</span><span class="ts-a-rail-name" data-i18n="n_serv">Servizi</span></a>
+    <a href="#dintorni"><span class="ts-a-rail-num" aria-hidden="true">04</span><span class="ts-a-rail-name" data-i18n="n_near">Dintorni</span></a>
+    <a href="#contatti"><span class="ts-a-rail-num" aria-hidden="true">05</span><span class="ts-a-rail-name" data-i18n="n_book">Prenota</span></a>
+    <div class="ts-prog" aria-hidden="true"><i></i></div>
+  </nav>
+
   <div class="cookie" id="cookie" role="region" aria-label="Informativa cookie" hidden>
     <p data-i18n="ck_t">Questo sito non imposta cookie di profilazione propri né usa analytics propri. Salva la lingua scelta e la presa visione di questo avviso nel tuo browser. La mappa incorporata è fornita da Google Maps, che può usare cookie o strumenti propri e trattare dati secondo le proprie informative. <a href="privacy.html">Maggiori informazioni</a></p>
-    <button type="button" class="btn btn-primary" id="cookie-ok" data-i18n="ck_b">Ho capito</button>
+    <button type="button" class="btn btn-primary ts-btn ts-btn-dark" id="cookie-ok" data-i18n="ck_b">Ho capito</button>
   </div>
 
-  <!-- Collegamento al file JavaScript -->
+  <!-- Collegamento ai file JavaScript (logica invariata) -->
   <script src="assets/vendor/gsap/gsap.min.js"></script>
   <script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/lenis/lenis.min.js"></script>
