@@ -8,11 +8,13 @@
         h1: "A stay with the <i>rhythm of home.</i>",
         sub: "Two independent rooms with a kitchenette in a home of tuff and stone in Bitritto, minutes from Bari.",
         c1: "Discover the Rooms", c2: "Request Availability",
-        id_h: "A home of tuff and living stone",
+        hm1: "2 independent rooms", hm2: "Breakfast included", hm3: "Direct booking",
+        hero_kind: "Guest house",
+        id_h: "A home of tuff and <em>living stone</em>",
         id_p1: "Antiqua Domus was born from the wish to give new life to a home full of charm and tradition, preserving its identity: the tuff vaults and living stone tell the story of the land.",
         id_p2: "The rooms stay cool in summer and cosy in winter. Mario and Miriana are happy to share tips on discovering Bitritto, Bari and Apulia before and during your stay.",
         f1l: "Location", f1v: "Bitritto, 11 min from Bari Centrale", f2l: "Rooms", f2v: "2 independent rooms", f3l: "Breakfast", f3v: "Breakfast included, self-service in your room", f4l: "Booking", f4v: "Direct, no commission",
-        r_h: "Rooms in Bitritto",
+        r_h: "Rooms in <em>Bitritto</em>",
         r_p: "Two independent rooms, each with a kitchenette and private bathroom. Send us your dates: we reply with availability.",
         g_soon: "Photos coming soon",
         r1_cap: "35 m² · up to 4 guests · double bed and sofa bed", r2_cap: "20 m² · 2 guests · French double bed",
@@ -20,12 +22,12 @@
         r2_price: '<span>1 guest <b>€50</b></span><span>2 guests <b>€55</b></span><small>per night, breakfast included</small>',
         t_ac: "Air conditioning", t_bath: "Private bathroom", t_fridge: "Fridge", t_kit: "Kitchenette", t_wash: "Washing machine",
         r_btn: "Ask about this Room",
-        s_h: "What you find during your stay", s_lead: "A few things, done with care.",
+        s_h: "What you find <em>during your stay</em>", s_lead: "A few things, done with care.",
         s1h: "Arrival and property access", s1p: "Check-in from 3 pm and check-out by 10 am. Access instructions are provided before arrival. Different arrival times may be arranged, subject to availability.",
         s2h: "Breakfast in your room", s2p: "Breakfast is included in the room rate and can be prepared independently in your room. A coffee machine, yogurt, milk, cereals and snacks are provided.",
         s3h: "Like your own home", s3p: "Kitchenette, private bathroom, air conditioning, Wi-Fi and TV in every room. Ulivo also has a washing machine.",
         s4h: "Garage and house rules", s4p: "Private garage approximately 270 metres from the property, a 4-minute walk away, on request and subject to availability. No pets allowed. No smoking. Airport and station transfers can be arranged by phone, subject to availability.",
-        n_h: "A stay near Bari, in the heart of Apulia",
+        n_h: "A stay near Bari, <em>in the heart of Apulia</em>",
         n_p: "Bitritto is a quiet town with an old centre and olive-grove countryside, well connected to Bari and the coast. Approximate travel times by car.",
         transport_p: "For guests travelling without a car, the bus stop is approximately 10 metres from the property and the railway station is approximately 550 metres away. Connections to Bari are available according to the public transport timetables.",
         d1: "Bari-Palese Airport", d2: "Bari Centrale station", d3: "Bari Vecchia and seafront", d4: "Sea",
@@ -46,7 +48,7 @@
         rv_p: "Words from people who have stayed here, taken from the platforms where they left their review.",
         rv1t: "«Add a real guest review here.»", rv_a: "Name, country · Platform",
         rv_l1: "Read on Booking.com", rv_l2: "Read on Airbnb", rv_l3: "Read on Google",
-        ct_h: "Book directly, no commission",
+        ct_h: "Book directly, <em>no commission</em>",
         ct_p: "Send us your dates: we usually reply within a few hours.",
         inc_h: "The advantage of writing to us directly",
         inc_p: "When booking directly, you can benefit from a dedicated rate, fixed prices throughout the year and the possibility of arranging a different arrival time, subject to availability.",
@@ -148,9 +150,43 @@
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && menu.classList.contains('open')) { closeMenu(); mb.focus(); }
     });
-    function onScroll() { h.classList.toggle('solid', window.scrollY > 40) }
+    /* Indice flottante (rail): link veri, aria-current e linea oro di avanzamento */
+    var rail = document.querySelector('.ts-a-rail');
+    var railLinks = rail ? [].slice.call(rail.querySelectorAll('a')) : [];
+    var railSections = railLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    var railBar = rail ? rail.querySelector('.ts-prog i') : null;
+    function updateRail() {
+        if (!rail) return;
+        var mark = window.scrollY + window.innerHeight * .45;
+        var found = -1;
+        railSections.forEach(function (sec, i) {
+            if (sec && sec.getBoundingClientRect().top + window.scrollY <= mark) found = i;
+        });
+        railLinks.forEach(function (a, i) {
+            var on = i === found;
+            a.classList.toggle('ts-on', on);
+            if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+        var firstTop = railSections[0] ? railSections[0].getBoundingClientRect().top + window.scrollY : 0;
+        var lastSec = railSections[railSections.length - 1];
+        var closingTop = lastSec ? lastSec.getBoundingClientRect().top + window.scrollY : Infinity;
+        var atHero = window.scrollY < firstTop - window.innerHeight * .6;
+        var inClosing = window.scrollY + window.innerHeight * .45 >= closingTop;
+        var idle = atHero || inClosing;
+        rail.classList.toggle('is-idle', idle);
+        if (idle) {
+            rail.setAttribute('inert', '');
+            if (rail.contains(document.activeElement)) document.activeElement.blur();
+        } else {
+            rail.removeAttribute('inert');
+        }
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        if (railBar) railBar.style.width = (max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0) * 100 + '%';
+    }
+    function onScroll() { h.classList.toggle('solid', window.scrollY > 40); updateRail(); }
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', updateRail, { passive: true });
 
     mb.addEventListener('click', function () {
         var o = menu.classList.toggle('open');
@@ -207,6 +243,7 @@
         lastKey = k;
         st.textContent = t(k);
         st.classList.toggle('err', !!err);
+        st.classList.toggle('ok', !err && k === 'm_ok');
     }
 
     var FIELDS = ['nome', 'email', 'arrivo', 'partenza', 'camera', 'ospiti'];

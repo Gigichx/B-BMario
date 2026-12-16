@@ -27,12 +27,15 @@ index.html            homepage temporanea (HTML + CSS inline, nessun JS)
 sito-completo.html    sito completo
 privacy.html          informativa (BOZZA, vedi sotto)
 demo-calendario.html  demo: non è disponibilità reale, non collegarla come motore di prenotazione
-assets/CSS/Style.css  stili del sito completo
-assets/JS/script.js   traduzioni IT/EN, menu, modulo, WhatsApp, cookie, hero
-assets/JS/booking.js  regole di prenotazione (date, capienze), senza dipendenze
-assets/JS/motion.js   Lenis + GSAP (solo se disponibili e senza riduzione movimento)
-assets/icons/         icone Phosphor Regular (MIT) + LICENSE
-assets/vendor/        gsap 3.15.1 (+ScrollTrigger) e lenis 1.3.27, in locale
+assets/CSS/Style.css          vecchi stili (non più caricati; conservati)
+assets/CSS/antiqua-tessel.css adattamento Antiqua Domus di Tessel per sito-completo.html e privacy.html, tutto sotto .ts
+assets/fonts/                 Inter Tight locale (woff2 + inter-tight.css)
+assets/vendor/tessel/1.0.0/   Tessel tessel@1.0.0: tokens.css, tessel.css
+assets/JS/script.js           traduzioni IT/EN, menu, modulo, WhatsApp, cookie, rail
+assets/JS/booking.js          regole di prenotazione (date, capienze), senza dipendenze
+assets/JS/motion.js           Lenis + GSAP (solo se disponibili e senza riduzione movimento)
+assets/icons/                 icone Phosphor Regular (MIT) + LICENSE
+assets/vendor/                gsap 3.15.1 (+ScrollTrigger), lenis 1.3.27 e tessel/1.0.0 in locale
 tests/booking.test.cjs
 ```
 
@@ -43,23 +46,27 @@ Non rinominare cartelle o file cambiando solo le maiuscole (`CSS`, `JS`, `Style.
 - Solo HTML, CSS e JavaScript statici. Nessuna build, nessun framework, nessun CDN a runtime: le librerie stanno in `assets/vendor/` con versione fissata.
 - React Bits non è utilizzabile direttamente (è React). Se serve un effetto, si rifà in CSS o con GSAP.
 - Le icone sono SVG ufficiali Phosphor Regular, salvate in locale e usate via CSS `mask`. Sono decorative: non devono essere lette dagli screen reader. Le etichette di testo restano.
-- Mantieni il logo WhatsApp riconoscibile.
+- Il pulsante WhatsApp del sito completo usa un'icona minimale a chat (Phosphor `chat-circle-dots`) in terracotta; `whatsapp-logo.svg` resta per `index.html` e `wip.html`.
 - Metadati: `canonical`, `og:url` e `url` del JSON-LD devono essere `https://antiquadomus.eu/`. `og:image` manca finché non ci sono le foto definitive.
 
 ## Grafica
 
-- Palette: oliva scuro `#283024`, oliva `#4F5B43`, pietra `#F7F4ED`, sabbia `#DFD0B6`, terracotta `#A3563C` (scurita da `#B86649` per il contrasto). Non introdurre colori nuovi, salvo luce calda dell'illustrazione.
-- Titoli serif (Georgia), testi sans (Inter / system). Nessun nuovo font.
-- Stile minimal e caldo: linee sottili, angoli quasi vivi (2 px), molto spazio, terracotta solo per azioni e prezzi.
-- Contrasto adeguato, focus visibile (sulle zone scure usare sabbia), HTML semantico.
+- `sito-completo.html` e `privacy.html` usano il design system Tessel `tessel@1.0.0` (file in `assets/vendor/tessel/1.0.0/`, commento di versione in testa; non aggiornarlo senza richiesta). `assets/CSS/Style.css` non è più caricato.
+- Palette originale Antiqua Domus, rimappata sui token Tessel in `assets/CSS/antiqua-tessel.css`: oliva scuro `#283024`, oliva `#4F5B43`, pietra `#F7F4ED`, sabbia `#DFD0B6`, terracotta `#A3563C` (hover `#89462E`). Non introdurre altri colori. I token Tessel (`--ts-ink`, `--ts-bg`, `--ts-navy`, `--ts-peri`, `--ts-gold`, `--ts-ok`, `--ts-night`, `--ts-sky`, `--ts-grid`, ombre) sono ridefiniti su questa palette; `--ts-ok` e gli stati riusciti usano l'oliva, gli errori usano `#9B2C1C`.
+- Usare i token `var(--ts-...)` per colori, font, raggi, bordi, ombre e tempi. Le uniche estensioni locali sono in `assets/CSS/antiqua-tessel.css` (`--ts-error`, `--ts-ok-ink`, alfa per vetro/notte). Niente nuovi colori fuori palette.
+- Un solo carattere: Inter Tight 400-600 in locale (`assets/fonts/`), nessun CDN a runtime. Titoli peso 500, tracking stretto, `line-height` .88-.9; le parole finali sfumano con `<em>`/`<i>` e `--ts-ink-muted`. Corpo 450.
+- Stile Tessel: fondo pietra/sabbia con griglia isometrica oliva, schede frosted (`.ts-panel`), pulsanti a pillola, fascia finale oliva scuro. Il marchio è la «A» del `favicon.svg` (oliva scuro/pietra) in header, footer e segnaposto.
+- Niente strutture o foto inventate: hero e camere usano segnaposto con la «A» e «Galleria in arrivo» finché non ci sono foto reali. I dati "live" non esistono.
+- Contrasto adeguato, focus visibile (oliva sul chiaro, sabbia sulla notte), HTML semantico. Le icone Phosphor restano decorative.
 
 ## Movimento
 
-- Rispetta sempre `prefers-reduced-motion`: versione statica completa.
+- Rispetta sempre `prefers-reduced-motion`: versione statica completa, senza animazioni Tessel attive.
 - Niente effetti che inseguono il cursore, niente lampeggi, niente animazioni che spostano il layout (solo opacità e trasformazioni).
 - `.rv` (comparsa allo scroll): gli elementi si nascondono solo con opacità, mai con `visibility`, per restare raggiungibili da tastiera.
 - `motion.js` aggiunge la classe `gsap-motion` su `<html>` solo se attivo. `script.js` usa il vecchio osservatore `.rv` solo senza quella classe. Non farli operare sugli stessi elementi.
-- Le ancore Lenis usano `anchors: true`: rispettano `scroll-padding-top: 72px` del CSS. Non aggiungere un offset manuale.
+- La rail in fondo è un indice di link veri (non `role="tablist"`): `script.js` imposta `aria-current="true"`, `.ts-on` e la linea terracotta. È nascosta su hero, nella fascia contatti/footer e sotto 760px; quando è nascosta ha `inert` e `visibility: hidden`, quindi i suoi link non sono raggiungibili con Tab.
+- Le ancore Lenis usano `anchors: true`: rispettano `scroll-padding-top: 96px` (84px sotto 760px) del CSS. Non aggiungere un offset manuale.
 
 ## Traduzioni
 
@@ -79,6 +86,7 @@ Non rinominare cartelle o file cambiando solo le maiuscole (`CSS`, `JS`, `Style.
 
 ## Contenuti e tariffe
 
+- L'attività è un affittacamere: l'etichetta nell'hero dice «Affittacamere» (EN «Guest house») e il JSON-LD usa `LodgingBusiness`, non `BedAndBreakfast`.
 - Camere: Ulivo (fino a 4 ospiti, letto matrimoniale e divano letto), Mandorlo (2 ospiti, letto alla francese).
 - Tariffe dirette per camera e notte: Ulivo 60 / 70 / 80 / 90 € per 1 / 2 / 3 / 4 ospiti; Mandorlo 50 / 55 € per 1 / 2. Colazione self-service inclusa.
 - Non dichiarare totali con tasse o supplementi non confermati. Non promettere disponibilità: la conferma avviene dopo l'accordo.
@@ -98,7 +106,7 @@ Non rinominare cartelle o file cambiando solo le maiuscole (`CSS`, `JS`, `Style.
 ```
 node --test tests/booking.test.cjs      # 9 test sulle regole
 node --check assets/JS/script.js        # sintassi (idem per booking.js e motion.js)
-python3 -m http.server 8000             # anteprima locale
+python3 -m http.server 3000             # anteprima locale (poi aprire /sito-completo.html)
 ```
 
 - Larghezze da controllare: 360, 390, 768, 1440 px. Provare tastiera (Tab, Escape nel menu, focus sull'errore) e riduzione del movimento.
