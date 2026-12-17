@@ -18,7 +18,7 @@ Questo file è servito pubblicamente insieme al sito: non inserire qui dati rise
 - `index.html` è la pagina temporanea «Work in progress»; è la homepage online.
 - `sito-completo.html` è il sito completo, conservato e funzionante, non ancora homepage.
 - `wip.html` è una copia identica di `index.html`: se modifichi una, aggiorna anche l'altra oppure eliminala.
-- Le anteprime Cloudflare dei rami falliscono con «missing a `previews` block» (`wrangler preview`): nel repository non c'è configurazione Wrangler. Da risolvere al lancio. Non aggiungere `wrangler.jsonc` senza prima controllare il comando di deploy di produzione nel pannello Cloudflare.
+- Anteprime Cloudflare dei rami: Preview command `npx wrangler preview`, con `wrangler.jsonc` (`assets.directory: "."`, `previews: {}`, `preview_urls: true`). `.assetsignore` esclude i file di sviluppo dal sito pubblicato.
 
 ## Struttura
 
@@ -37,6 +37,8 @@ assets/JS/motion.js           Lenis + GSAP (solo se disponibili e senza riduzion
 assets/icons/                 icone Phosphor Regular (MIT) + LICENSE
 assets/vendor/                gsap 3.15.1 (+ScrollTrigger), lenis 1.3.27 e tessel/1.0.0 in locale
 tests/booking.test.cjs
+wrangler.jsonc        configurazione Cloudflare per le anteprime dei rami
+.assetsignore         file di sviluppo esclusi dal sito pubblicato
 ```
 
 Non rinominare cartelle o file cambiando solo le maiuscole (`CSS`, `JS`, `Style.css`): l'hosting distingue maiuscole e minuscole.
@@ -135,9 +137,8 @@ Verifica poi canonical, `og:url` e JSON-LD (`https://antiquadomus.eu/`), contatt
 
 ## Da fare prima del lancio
 
-1. Risolvere le anteprime Cloudflare (comando di anteprima o configurazione Wrangler).
-2. Concordare e provare il recapito reale del modulo, con quota e protezioni anti-spam.
-3. Completare `privacy.html` con i dati reali e farla rivedere.
-4. Ottenere dal cliente le informazioni mancanti e le foto reali; poi `og:image`, testi alternativi e peso delle immagini.
-5. Decidere la struttura multilingua (URL IT/EN, `hreflang`, sitemap): oggi il cambio lingua è lato client.
-6. Calendari ed email: solo dopo aver capito chi aggiorna oggi la disponibilità. Non promettere assenza di overbooking con la sola sincronizzazione.
+1. Concordare e provare il recapito reale del modulo, con quota e protezioni anti-spam.
+2. Completare `privacy.html` con i dati reali e farla rivedere.
+3. Ottenere dal cliente le informazioni mancanti e le foto reali; poi `og:image`, testi alternativi e peso delle immagini.
+4. Decidere la struttura multilingua (URL IT/EN, `hreflang`, sitemap): oggi il cambio lingua è lato client.
+5. Calendari ed email: solo dopo aver capito chi aggiorna oggi la disponibilità. Non promettere assenza di overbooking con la sola sincronizzazione.

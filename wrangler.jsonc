@@ -1,0 +1,14 @@
+{
+  // Antiqua Domus: sito statico servito dalla radice del repository.
+  // La produzione usa `wrangler deploy`. Le anteprime dei rami usano il Preview command
+  // `npx wrangler preview` con il blocco `previews`; `preview_urls` genera l'URL di anteprima.
+  // `.assetsignore` esclude i file di sviluppo (tra cui questo file) dal sito pubblicato.
+  "name": "antiqua-domus",
+  "account_id": "8488bca00b492943ab2b4d2f9b2c4792",
+  "compatibility_date": "2026-11-10",
+  "assets": {
+    "directory": "."
+  },
+  "preview_urls": true,
+  "previews": {}
+}
