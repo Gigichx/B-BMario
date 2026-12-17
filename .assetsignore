@@ -1,0 +1,30 @@
+# File che non devono essere pubblicati come asset del sito.
+
+# Git e GitHub
+.git
+.github
+.gitignore
+.gitattributes
+
+# Istruzioni interne
+/CLAUDE.md
+
+# Test
+/tests
+
+# Copia di lavoro della homepage
+/wip.html
+
+# Configurazione Wrangler e Cloudflare
+/wrangler.jsonc
+/wrangler.toml
+.wrangler
+.cloudflare
+.dev.vars*
+.env*
+/.assetsignore
+
+# Dipendenze e file di sistema
+node_modules
+.npmrc
+.DS_Store
